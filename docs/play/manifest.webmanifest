@@ -1,0 +1,11 @@
+{
+  "name": "Palimpsest — a journal that overwrites itself",
+  "short_name": "Palimpsest",
+  "description": "Write on one surface. A new entry goes over the old one, which stays as a ghost you can excavate. Nothing is deleted.",
+  "start_url": "./index.html", "scope": "./", "display": "standalone",
+  "background_color": "#f6f2e8", "theme_color": "#1a1611", "lang": "en-IN",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

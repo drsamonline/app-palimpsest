@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palimpsest — a journal that overwrites itself</title>
+<meta name="description" content="Write on one surface. A new entry goes over the old one, which stays as a ghost you can excavate. Nothing is deleted.">
+<meta name="theme-color" content="#1a1611">
+<style>
+  :root{--bg:#f6f2e8;--panel:#fffdf7;--ink:#1a1611;--muted:#6b6152;--line:#e0d7c4;--accent:#7a4b2a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Georgia,"Noto Serif",system-ui,serif}
+  main{max-width:740px;margin:0 auto;padding:52px 20px 64px}
+  h1{font-size:34px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
+  .lede{font-size:18px;color:var(--muted);margin:0 0 26px}
+  .cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:9px;font-family:system-ui,sans-serif;font-size:15px}
+  .status{margin:26px 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:9px;background:var(--panel);font-size:14px}
+  .status b{display:block;font-family:system-ui,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+  h2{font-size:17px;margin:30px 0 8px;font-family:system-ui,sans-serif}
+  ul{padding-left:20px}li{margin:4px 0}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#eee7d6;padding:1px 5px;border-radius:4px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+  th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+  th{font-family:system-ui,sans-serif;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  .sample{margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+  .sample .top{font-size:19px}
+  .sample .g1{font-size:15px;opacity:.22;margin-top:10px}
+  .sample .g2{font-size:15px;opacity:.08;margin-top:6px}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;font-family:system-ui,sans-serif}
+  a{color:var(--accent)}
+</style></head>
+<body><main>
+  <h1>Palimpsest</h1>
+  <p class="lede">A journal that overwrites itself. A new entry goes over the old one, and the old one stays as a <strong>ghost</strong> — faint on the surface, fully legible when you excavate it.</p>
+  <a class="cta" href="play/index.html">Open Palimpsest</a>
+
+  <div class="sample">
+    <div class="top">The third thing I thought today.</div>
+    <div class="g1">The second thing, gone quiet.</div>
+    <div class="g2">The first thing, nearly gone.</div>
+  </div>
+
+  <div class="status">
+    <b>Status</b>
+    Built and working: one surface; writing over an entry <em>erases</em> it rather than deleting it; the normal view shows the top entry and the ghosts at their real opacity; the excavation gesture shows every layer, oldest first, fully legible; and the export is markdown listing each layer in time order with the erased ones marked.
+    <br><b>Release</b>: Windows EXE, Android APK and Linux binary, built from this source in CI — <a href="https://github.com/drsamonline/app-palimpsest/releases/tag/app-latest">app-latest</a>.
+    <br><b>Not built</b>: anything else. No tags, no folders, no search, no sync — one surface, one job, as the spec demands.
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Writes over the top entry, which becomes a ghost rather than disappearing.</li>
+    <li>Fades <strong>fast pencil</strong> with age — a pencil entry can reach zero opacity.</li>
+    <li>Keeps <strong>permanent ink</strong> at full opacity forever, so it is still there on the day a pencil entry has faded away.</li>
+    <li>Excavates: every layer, oldest first, fully legible.</li>
+    <li>Exports the strata as markdown, in time order, marking which entries were erased.</li>
+  </ul>
+
+  <h2>What it will not do</h2>
+  <ul>
+    <li><strong>Delete anything.</strong> An overwritten entry is marked erased; the text stays.</li>
+    <li><strong>Grow a second job.</strong> No tags, folders, search or sync.</li>
+    <li><strong>Start blank over a broken surface.</strong> A blank surface would look like you never wrote.</li>
+    <li><strong>Use the internet.</strong> No <code>fetch</code>, no endpoint; CSP <code>connect-src 'none'</code>.</li>
+  </ul>
+
+  <h2>When things go wrong</h2>
+  <table>
+    <tr><th>Case</th><th>What happens</th></tr>
+    <tr><td>Bad input</td><td>An entry with no words is refused; an unknown ink is refused; no ink defaults to pencil.</td></tr>
+    <tr><td>No network</td><td>Nothing changes; the surface is on the device.</td></tr>
+    <tr><td>Storage full or unavailable</td><td><strong>NOT SAVED</strong>, and the surface on screen is unchanged.</td></tr>
+    <tr><td>Corrupt saved state</td><td>Reported and offered for export; never replaced with a blank surface.</td></tr>
+  </table>
+
+  <h2>How to run it</h2>
+  <ul>
+    <li><strong>Here</strong>: <a href="play/index.html">play/index.html</a>, or install it from your browser's menu.</li>
+    <li><strong>Offline file</strong>: open <code>docs/play/index.html</code> straight from disk.</li>
+    <li><strong>Tests</strong>: <code>node tests/self-tests.js</code>.</li>
+  </ul>
+
+  <footer>PolyForm Noncommercial 1.0.0 · (c) 2026 Dr Sohil Momin · <a href="https://github.com/drsamonline/app-palimpsest">source</a></footer>
+</main></body></html>
