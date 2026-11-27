@@ -9,6 +9,7 @@ the surface, fully legible when you excavate it. **Nothing is deleted.**
 - **Plan row:** #27 of 37 in `drsamonline/forge` → `QUEUE/PLAN.json`
 - **Specs absorbed:** `app-palimpsest` (lead)
 - **Licence:** PolyForm Noncommercial 1.0.0
+- **Sponsor:** [github.com/sponsors/drsamonline](https://github.com/sponsors/drsamonline) — free, offline, no account
 
 ## Status
 

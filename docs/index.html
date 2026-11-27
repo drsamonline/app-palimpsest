@@ -1,82 +1,100 @@
 <!DOCTYPE html>
 <html lang="en-IN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Palimpsest — a journal that overwrites itself</title>
-<meta name="description" content="Write on one surface. A new entry goes over the old one, which stays as a ghost you can excavate. Nothing is deleted.">
-<meta name="theme-color" content="#1a1611">
+<meta name="description" content="A new entry goes over the old one, which stays as a ghost you can excavate. Nothing is deleted.">
+<meta name="theme-color" content="#f5efe1">
 <style>
-  :root{--bg:#f6f2e8;--panel:#fffdf7;--ink:#1a1611;--muted:#6b6152;--line:#e0d7c4;--accent:#7a4b2a}
+  :root{--vellum:#f5efe1;--ink:#2a2418;--ghost:#b9ac93;--sepia:#7a6a4c;--wax:#8d3b2b;
+        --serif:Georgia,"Iowan Old Style",serif;--mono:ui-monospace,Menlo,Consolas,monospace;
+        --s0:clamp(11px,.4vw + 10px,12.5px);--s1:clamp(14px,.55vw + 12px,17px);--s2:clamp(18px,1.2vw + 14px,25px);
+        --display:clamp(30px,5.6vw,70px);--gut:clamp(16px,3.4vw,58px)}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Georgia,"Noto Serif",system-ui,serif}
-  main{max-width:740px;margin:0 auto;padding:52px 20px 64px}
-  h1{font-size:34px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
-  .lede{font-size:18px;color:var(--muted);margin:0 0 26px}
-  .cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:9px;font-family:system-ui,sans-serif;font-size:15px}
-  .status{margin:26px 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:9px;background:var(--panel);font-size:14px}
-  .status b{display:block;font-family:system-ui,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
-  h2{font-size:17px;margin:30px 0 8px;font-family:system-ui,sans-serif}
-  ul{padding-left:20px}li{margin:4px 0}
-  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#eee7d6;padding:1px 5px;border-radius:4px}
-  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
-  th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
-  th{font-family:system-ui,sans-serif;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
-  .sample{margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-  .sample .top{font-size:19px}
-  .sample .g1{font-size:15px;opacity:.22;margin-top:10px}
-  .sample .g2{font-size:15px;opacity:.08;margin-top:6px}
-  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;font-family:system-ui,sans-serif}
-  a{color:var(--accent)}
+  body{margin:0;background:#e6dcc6;color:var(--ink);font-family:var(--serif)}
+  .stack{max-width:1700px;margin:0 auto;padding:0 0 58px;position:relative}
+  /* three offset sheets, so the page IS a stack rather than describing one */
+  .sheet{background:var(--vellum);box-shadow:0 0 0 1px #d8cbb0}
+  .sheet.b1{margin:0 0 -100% 0;transform:translate(14px,-14px) rotate(-.35deg);opacity:.55}
+  .sheet.b2{transform:translate(7px,-7px) rotate(.25deg);opacity:.75}
+  .sheet.top{position:relative}
+  .bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:9px var(--gut);
+       border-bottom:1px solid #d8cbb0;font-family:var(--mono);font-size:var(--s0);
+       letter-spacing:.15em;text-transform:uppercase;color:var(--sepia)}
+  .head{display:grid;gap:clamp(14px,2.2vw,34px);padding:clamp(22px,3.2vw,48px) var(--gut) clamp(14px,2vw,26px);grid-template-columns:1fr}
+  @media (min-width:980px){.head{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end}}
+  h1{font-size:var(--display);line-height:.96;margin:0;letter-spacing:-.03em;font-weight:400}
+  .head p{margin:10px 0 0;font-size:var(--s2);line-height:1.4;color:var(--sepia);max-width:40ch;font-style:italic}
+  .inks{display:flex;gap:clamp(10px,1.4vw,20px);flex-wrap:wrap}
+  .ink{border:1px solid #d8cbb0;background:#fbf7ec;padding:10px 14px;font-size:var(--s0);color:var(--sepia);font-family:var(--mono)}
+  .ink b{display:block;color:var(--ink);font-family:var(--serif);font-size:var(--s1);margin-top:3px}
+  /* the layered entries: newest crisp, older ones ghosting back */
+  .layers{padding:0 var(--gut) clamp(16px,2vw,26px);display:grid;gap:0}
+  .layer{border-top:1px solid #d8cbb0;padding:clamp(12px,1.6vw,20px) 0;display:grid;gap:6px}
+  @media (min-width:760px){.layer{grid-template-columns:clamp(80px,9vw,120px) 1fr;gap:clamp(14px,2vw,34px)}}
+  .layer .when{font-family:var(--mono);font-size:var(--s0);color:var(--sepia);padding-top:3px}
+  .layer .what{font-size:var(--s1);line-height:1.65}
+  .layer.now .what{color:var(--ink)}
+  .layer.g1 .what{color:#9a8b70}
+  .layer.g2 .what{color:#bcae95}
+  .cols{display:grid;gap:clamp(18px,2.6vw,46px);padding:clamp(18px,2.6vw,36px) var(--gut) 0;grid-template-columns:1fr}
+  @media (min-width:860px){.cols{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1380px){.cols{grid-template-columns:repeat(3,1fr)}}
+  h2{font-family:var(--mono);font-size:var(--s0);letter-spacing:.16em;text-transform:uppercase;color:var(--wax);margin:0 0 6px}
+  p{font-size:var(--s1);line-height:1.72;margin:0 0 12px}
+  .go{display:inline-block;background:var(--ink);color:var(--vellum);text-decoration:none;padding:12px 22px;
+      font-family:var(--mono);font-size:var(--s0);letter-spacing:.15em;text-transform:uppercase;margin-top:6px}
+  .go:hover{background:var(--wax)}
+  .sponsor{margin:clamp(22px,3vw,38px) var(--gut) 0;border-top:1px solid #d8cbb0;padding-top:12px;
+           font-family:var(--mono);font-size:var(--s0);color:var(--sepia);line-height:1.6}
+  .sponsor a{color:var(--wax);text-decoration:none;border-bottom:1px solid currentColor}
+  .foot{margin:14px var(--gut) 0;font-family:var(--mono);font-size:var(--s0);color:#8b8069;line-height:1.8}
+  .foot a{color:var(--wax)}
 </style></head>
-<body><main>
-  <h1>Palimpsest</h1>
-  <p class="lede">A journal that overwrites itself. A new entry goes over the old one, and the old one stays as a <strong>ghost</strong> — faint on the surface, fully legible when you excavate it.</p>
-  <a class="cta" href="play/index.html">Open Palimpsest</a>
+<body><div class="stack">
+  <div class="sheet b1"></div>
+  <div class="sheet b2"></div>
+  <div class="sheet top">
+    <div class="bar"><span>one surface · overwrite, never delete</span><span><b>2</b> inks · <b>0</b> deletions</span></div>
 
-  <div class="sample">
-    <div class="top">The third thing I thought today.</div>
-    <div class="g1">The second thing, gone quiet.</div>
-    <div class="g2">The first thing, nearly gone.</div>
+    <div class="head">
+      <div>
+        <h1>Palimpsest</h1>
+        <p>A journal that writes over itself. The old entry does not vanish; it goes faint, and you can bring it back.</p>
+      </div>
+      <div class="inks">
+        <div class="ink">fast pencil<b>fades to nothing</b></div>
+        <div class="ink">permanent ink<b>stays legible</b></div>
+      </div>
+    </div>
+
+    <div class="layers">
+      <div class="layer now"><div class="when">today · crisp</div><div class="what">The tank was cleaned on Monday and the office confirmed it in a notice.</div></div>
+      <div class="layer g1"><div class="when">yesterday · ghost</div><div class="what">Somebody said the tank had not been cleaned since March.</div></div>
+      <div class="layer g2"><div class="when">last week · deeper ghost</div><div class="what">First note: ask about the tank.</div></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h2>What it does</h2>
+        <p>Writing a new entry erases the one beneath it — not deletes it. A ghost is drawn at a quarter of its ink's opacity, so an erased <em>permanent</em> entry stays readable while an erased <em>pencil</em> one disappears.</p>
+      </div>
+      <div>
+        <h2>Excavation</h2>
+        <p>Bring every layer back at once, oldest first, fully legible — and the export marks which entries were erased, so the record is honest about its own history.</p>
+      </div>
+      <div>
+        <h2>Get it</h2>
+        <p>One surface, one job. No tags, no folders, no search.</p>
+        <a class="go" href="play/index.html">open the surface →</a>
+      </div>
+    </div>
+
+    <div class="sponsor">
+      <strong>Sponsor this app.</strong> Free, offline, no account. If it earned its keep:
+      <a href="https://github.com/sponsors/drsamonline">github.com/sponsors/drsamonline</a>
+    </div>
+    <p class="foot">Windows · Android · Linux at <a href="https://github.com/drsamonline/app-palimpsest/releases/tag/app-latest">app-latest</a> ·
+    PolyForm Noncommercial 1.0.0 · (c) 2026 Dr Sohil Momin</p>
   </div>
-
-  <div class="status">
-    <b>Status</b>
-    Built and working: one surface; writing over an entry <em>erases</em> it rather than deleting it; the normal view shows the top entry and the ghosts at their real opacity; the excavation gesture shows every layer, oldest first, fully legible; and the export is markdown listing each layer in time order with the erased ones marked.
-    <br><b>Release</b>: Windows EXE, Android APK and Linux binary, built from this source in CI — <a href="https://github.com/drsamonline/app-palimpsest/releases/tag/app-latest">app-latest</a>.
-    <br><b>Not built</b>: anything else. No tags, no folders, no search, no sync — one surface, one job, as the spec demands.
-  </div>
-
-  <h2>What it does</h2>
-  <ul>
-    <li>Writes over the top entry, which becomes a ghost rather than disappearing.</li>
-    <li>Fades <strong>fast pencil</strong> with age — a pencil entry can reach zero opacity.</li>
-    <li>Keeps <strong>permanent ink</strong> at full opacity forever, so it is still there on the day a pencil entry has faded away.</li>
-    <li>Excavates: every layer, oldest first, fully legible.</li>
-    <li>Exports the strata as markdown, in time order, marking which entries were erased.</li>
-  </ul>
-
-  <h2>What it will not do</h2>
-  <ul>
-    <li><strong>Delete anything.</strong> An overwritten entry is marked erased; the text stays.</li>
-    <li><strong>Grow a second job.</strong> No tags, folders, search or sync.</li>
-    <li><strong>Start blank over a broken surface.</strong> A blank surface would look like you never wrote.</li>
-    <li><strong>Use the internet.</strong> No <code>fetch</code>, no endpoint; CSP <code>connect-src 'none'</code>.</li>
-  </ul>
-
-  <h2>When things go wrong</h2>
-  <table>
-    <tr><th>Case</th><th>What happens</th></tr>
-    <tr><td>Bad input</td><td>An entry with no words is refused; an unknown ink is refused; no ink defaults to pencil.</td></tr>
-    <tr><td>No network</td><td>Nothing changes; the surface is on the device.</td></tr>
-    <tr><td>Storage full or unavailable</td><td><strong>NOT SAVED</strong>, and the surface on screen is unchanged.</td></tr>
-    <tr><td>Corrupt saved state</td><td>Reported and offered for export; never replaced with a blank surface.</td></tr>
-  </table>
-
-  <h2>How to run it</h2>
-  <ul>
-    <li><strong>Here</strong>: <a href="play/index.html">play/index.html</a>, or install it from your browser's menu.</li>
-    <li><strong>Offline file</strong>: open <code>docs/play/index.html</code> straight from disk.</li>
-    <li><strong>Tests</strong>: <code>node tests/self-tests.js</code>.</li>
-  </ul>
-
-  <footer>PolyForm Noncommercial 1.0.0 · (c) 2026 Dr Sohil Momin · <a href="https://github.com/drsamonline/app-palimpsest">source</a></footer>
-</main></body></html>
+</div></body></html>
