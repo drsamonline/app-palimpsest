@@ -1,5 +1,11 @@
 # Palimpsest
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="app-palimpsest — A journal that overwrites itself." width="100%">
+</p>
+<!-- visual:end -->
+
 A journal that overwrites itself. A new entry goes over the old one, which stays as a **ghost** — faint on
 the surface, fully legible when you excavate it. **Nothing is deleted.**
 
