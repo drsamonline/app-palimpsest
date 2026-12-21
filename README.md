@@ -70,6 +70,12 @@ node tests/ui-tests.js        # the page in jsdom — 20 assertions
 node tests/page-smoke.js      # every local src/href resolves, nothing off-origin
 ```
 
+`node test-node.js` runs all 5 suites in one go and prints the total, which is the number this section states:
+
+```
+70 passed, 0 failed
+```
+
 Mutation-tested six ways on 26/11/2026, all red: the old entry deleted (crash), ghosts fully legible (4
 failures), permanent ink fading too (2), the export hiding erased entries (3), excavation showing only the
 top layer (4), and a broken surface starting blank (5).
